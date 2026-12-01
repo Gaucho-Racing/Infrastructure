@@ -15,7 +15,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: live
-  namespace: mapache
+  namespace: mapache-legacy
 spec:
   replicas: 1
   selector:
@@ -60,12 +60,12 @@ spec:
             - name: MQTT_USER
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: MQTT_USER
             - name: MQTT_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: MQTT_PASSWORD
             - name: CACHE_WINDOW_SEC
               value: "60"
@@ -74,7 +74,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: live
-  namespace: mapache
+  namespace: mapache-legacy
 spec:
   selector:
     app: live

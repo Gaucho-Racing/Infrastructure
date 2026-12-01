@@ -10,7 +10,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: kerbecs-config
-  namespace: mapache
+  namespace: mapache-legacy
 data:
   kerbecs.yaml: |
     gateway:
@@ -55,49 +55,49 @@ data:
         name: mapache-auth
         version: 0.1.0
         instances:
-          - http://auth.mapache.svc.cluster.local:7002
+          - http://auth.mapache-legacy.svc.cluster.local:7002
 
       vehicle:
         name: mapache-vehicle
         version: 0.1.0
         instances:
-          - http://vehicle.mapache.svc.cluster.local:7003
+          - http://vehicle.mapache-legacy.svc.cluster.local:7003
 
       gr26:
         name: mapache-gr26
         version: 0.1.0
         instances:
-          - http://gr26.mapache.svc.cluster.local:7005
+          - http://gr26.mapache-legacy.svc.cluster.local:7005
 
       p987:
         name: mapache-p987
         version: 0.1.0
         instances:
-          - http://p987.mapache.svc.cluster.local:7020
+          - http://p987.mapache-legacy.svc.cluster.local:7020
 
       live:
         name: mapache-live
         version: 0.1.0
         instances:
-          - http://live.mapache.svc.cluster.local:7015
+          - http://live.mapache-legacy.svc.cluster.local:7015
 
       query:
         name: mapache-query
         version: 0.1.0
         instances:
-          - http://query.mapache.svc.cluster.local:7010
+          - http://query.mapache-legacy.svc.cluster.local:7010
 
       foreman:
         name: mapache-foreman
         version: 0.1.0
         instances:
-          - http://foreman.mapache.svc.cluster.local:7011
+          - http://foreman.mapache-legacy.svc.cluster.local:7011
 
       dashboard:
         name: mapache-dashboard
         version: 0.1.0
         instances:
-          - http://dashboard.mapache.svc.cluster.local:80
+          - http://dashboard.mapache-legacy.svc.cluster.local:80
 
     routes:
       - name: auth
