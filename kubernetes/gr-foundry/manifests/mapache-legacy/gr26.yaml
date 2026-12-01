@@ -37,7 +37,7 @@ spec:
               app: gr26
       containers:
         - name: gr26
-          image: ghcr.io/gaucho-racing/mapache/gr26:latest
+          image: ghcr.io/gaucho-racing/mapache-legacy/gr26:latest
           ports:
             - containerPort: 7005
           resources:
