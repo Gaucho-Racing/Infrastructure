@@ -1,0 +1,95 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: embassy
+  namespace: embassy
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: embassy
+  template:
+    metadata:
+      labels:
+        app: embassy
+    spec:
+      containers:
+        - name: embassy
+          image: ghcr.io/gaucho-racing/embassy-server:latest
+          ports:
+            - containerPort: 9999
+              name: http
+          env:
+            - name: ENV
+              value: PROD
+            - name: PORT
+              value: "9999"
+            - name: DATABASE_HOST
+              value: postgres.embassy.svc.cluster.local
+            - name: DATABASE_PORT
+              value: "5432"
+            - name: DATABASE_NAME
+              value: embassy
+            - name: DATABASE_USER
+              valueFrom:
+                secretKeyRef:
+                  name: embassy-secrets
+                  key: DATABASE_USER
+            - name: DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: embassy-secrets
+                  key: DATABASE_PASSWORD
+            - name: DISCORD_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: embassy-secrets
+                  key: DISCORD_TOKEN
+            - name: INVITE_TTL
+              value: 24h
+            - name: MESSAGE_MAP_RETENTION
+              value: 720h
+            - name: MAX_ATTACHMENT_BYTES
+              value: "20971520"
+          startupProbe:
+            httpGet:
+              path: /ping
+              port: http
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /ping
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: embassy
+  namespace: embassy
+spec:
+  selector:
+    app: embassy
+  ports:
+    - name: http
+      port: 9999
+      targetPort: http
