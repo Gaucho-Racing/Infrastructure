@@ -1,8 +1,7 @@
 # Public Ingress for argocd.gauchoracing.com on the foundry cluster.
 # Same pattern as sentinel — Traefik + external-dns + tunnel.
 #
-# The ArgoCD install itself is managed outside GitOps (kubectl-applied
-# from the upstream install manifest on foundry). This Application only
+# The ArgoCD install itself is the argocd Application. This one only
 # owns the public Ingress resource.
 
 apiVersion: argoproj.io/v1alpha1

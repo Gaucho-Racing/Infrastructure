@@ -1,9 +1,8 @@
 # Root ArgoCD Application for the foundry k3s cluster.
 #
-# The foundry cluster runs its own ArgoCD (installed via foundry-infra).
-# This is a SECOND root app-of-apps that lives alongside foundry-infra's
-# root — one ArgoCD instance, two independently-reconciled trees. Apply
-# once manually on the foundry cluster after the initial cutover prep:
+# The foundry cluster runs its own ArgoCD, which manages its own install
+# through apps/argocd.yaml. Apply this once manually on the foundry cluster
+# (after installing the upstream manifest for the first time):
 #
 #   kubectl --context foundry apply -f kubernetes/gr-foundry/bootstrap/root.yaml
 #
