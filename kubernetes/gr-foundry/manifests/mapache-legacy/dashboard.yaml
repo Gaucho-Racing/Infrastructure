@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: dashboard
-  namespace: mapache
+  namespace: mapache-legacy
 spec:
   replicas: 1
   selector:
@@ -41,7 +41,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: dashboard
-  namespace: mapache
+  namespace: mapache-legacy
 spec:
   selector:
     app: dashboard

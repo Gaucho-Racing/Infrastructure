@@ -14,7 +14,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: gr26
-  namespace: mapache
+  namespace: mapache-legacy
 spec:
   replicas: 3
   selector:
@@ -59,30 +59,30 @@ spec:
             - name: CLICKHOUSE_HOST
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: CLICKHOUSE_HOST
             - name: CLICKHOUSE_PORT
               value: "9000"
             - name: CLICKHOUSE_USER
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: CLICKHOUSE_USER
             - name: CLICKHOUSE_DATABASE
               value: mapache
             - name: CLICKHOUSE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: CLICKHOUSE_PASSWORD
             - name: KERBECS_ENDPOINT
-              value: http://kerbecs.mapache.svc.cluster.local:10300
+              value: http://kerbecs.mapache-legacy.svc.cluster.local:10300
             - name: KERBECS_USER
               value: admin
             - name: KERBECS_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: KERBECS_PASSWORD
             - name: MQTT_HOST
               value: gr-mqtt.gauchoracing.com
@@ -91,15 +91,15 @@ spec:
             - name: MQTT_USER
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: MQTT_USER
             - name: MQTT_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: MQTT_PASSWORD
             - name: FOREMAN_ENDPOINT
-              value: http://foreman.mapache.svc.cluster.local:7011
+              value: http://foreman.mapache-legacy.svc.cluster.local:7011
             - name: NUM_WORKERS
               value: "4"
             - name: SHELTER_S3_BUCKET
@@ -111,19 +111,19 @@ spec:
             - name: AWS_ACCESS_KEY_ID
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: AWS_ACCESS_KEY_ID
             - name: AWS_SECRET_ACCESS_KEY
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: AWS_SECRET_ACCESS_KEY
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: gr26
-  namespace: mapache
+  namespace: mapache-legacy
 spec:
   selector:
     app: gr26

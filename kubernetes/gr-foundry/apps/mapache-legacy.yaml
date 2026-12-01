@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: mapache
+  name: mapache-legacy
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
@@ -10,10 +10,10 @@ spec:
   source:
     repoURL: https://github.com/Gaucho-Racing/infrastructure.git
     targetRevision: main
-    path: kubernetes/gr-foundry/manifests/mapache
+    path: kubernetes/gr-foundry/manifests/mapache-legacy
   destination:
     server: https://kubernetes.default.svc
-    namespace: mapache
+    namespace: mapache-legacy
   syncPolicy:
     automated:
       prune: true

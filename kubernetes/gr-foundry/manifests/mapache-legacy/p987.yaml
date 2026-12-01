@@ -16,7 +16,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: p987
-  namespace: mapache
+  namespace: mapache-legacy
 spec:
   replicas: 2
   selector:
@@ -58,30 +58,30 @@ spec:
             - name: CLICKHOUSE_HOST
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: CLICKHOUSE_HOST
             - name: CLICKHOUSE_PORT
               value: "9000"
             - name: CLICKHOUSE_USER
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: CLICKHOUSE_USER
             - name: CLICKHOUSE_DATABASE
               value: mapache
             - name: CLICKHOUSE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: CLICKHOUSE_PASSWORD
             - name: KERBECS_ENDPOINT
-              value: http://kerbecs.mapache.svc.cluster.local:10300
+              value: http://kerbecs.mapache-legacy.svc.cluster.local:10300
             - name: KERBECS_USER
               value: admin
             - name: KERBECS_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: KERBECS_PASSWORD
             - name: MQTT_HOST
               value: gr-mqtt.gauchoracing.com
@@ -90,19 +90,19 @@ spec:
             - name: MQTT_USER
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: MQTT_USER
             - name: MQTT_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mapache-secrets
+                  name: mapache-legacy-secrets
                   key: MQTT_PASSWORD
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: p987
-  namespace: mapache
+  namespace: mapache-legacy
 spec:
   selector:
     app: p987
