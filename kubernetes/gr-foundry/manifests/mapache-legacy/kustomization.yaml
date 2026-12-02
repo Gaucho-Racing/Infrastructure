@@ -35,18 +35,18 @@ resources:
 
 images:
   - name: ghcr.io/gaucho-racing/mapache-legacy/auth
-    newTag: 3.10.7
+    newTag: 3.11.0
   - name: ghcr.io/gaucho-racing/mapache-legacy/vehicle
-    newTag: 3.10.7
+    newTag: 3.11.0
   - name: ghcr.io/gaucho-racing/mapache-legacy/gr26
-    newTag: 3.10.7
+    newTag: 3.11.0
   - name: ghcr.io/gaucho-racing/mapache-legacy/live
-    newTag: 3.10.7
+    newTag: 3.11.0
   - name: ghcr.io/gaucho-racing/mapache-legacy/query
-    newTag: 3.10.7
+    newTag: 3.11.0
   - name: ghcr.io/gaucho-racing/foreman
     newTag: latest
   - name: ghcr.io/gaucho-racing/mapache-legacy/dashboard
-    newTag: 3.10.7
+    newTag: 3.11.0
   - name: bk1031/kerbecs
     newTag: 3.2.0
