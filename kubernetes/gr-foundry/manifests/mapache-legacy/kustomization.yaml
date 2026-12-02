@@ -5,7 +5,7 @@
 # service versions. Bumping a release looks like:
 #
 #   kustomize edit set image \
-#     ghcr.io/gaucho-racing/mapache/auth=ghcr.io/gaucho-racing/mapache/auth:3.4.0
+#     ghcr.io/gaucho-racing/mapache-legacy/auth=ghcr.io/gaucho-racing/mapache-legacy/auth:3.4.0
 #
 # (Run from this directory; the per-service publish workflows will
 # eventually wrap this across all services on tag push.) That edit only
@@ -27,7 +27,6 @@ resources:
   - auth.yaml
   - vehicle.yaml
   - gr26.yaml
-  - p987.yaml
   - live.yaml
   - query.yaml
   - foreman.yaml
@@ -35,23 +34,19 @@ resources:
   - ingress.yaml
 
 images:
-  - name: ghcr.io/gaucho-racing/mapache/auth
-    newTag: 3.10.6
-  - name: ghcr.io/gaucho-racing/mapache/vehicle
-    newTag: 3.10.6
-  - name: ghcr.io/gaucho-racing/mapache/gr26
-    newTag: 3.10.6
-  # p987 merged after v3.9.9 so it has no release tag yet; tracks :latest
-  # until the next services release bumps it like the rest.
-  - name: ghcr.io/gaucho-racing/mapache/p987
-    newTag: 3.10.6
-  - name: ghcr.io/gaucho-racing/mapache/live
-    newTag: 3.10.6
-  - name: ghcr.io/gaucho-racing/mapache/query
-    newTag: 3.10.6
+  - name: ghcr.io/gaucho-racing/mapache-legacy/auth
+    newTag: 3.10.7
+  - name: ghcr.io/gaucho-racing/mapache-legacy/vehicle
+    newTag: 3.10.7
+  - name: ghcr.io/gaucho-racing/mapache-legacy/gr26
+    newTag: 3.10.7
+  - name: ghcr.io/gaucho-racing/mapache-legacy/live
+    newTag: 3.10.7
+  - name: ghcr.io/gaucho-racing/mapache-legacy/query
+    newTag: 3.10.7
   - name: ghcr.io/gaucho-racing/foreman
     newTag: latest
-  - name: ghcr.io/gaucho-racing/mapache/dashboard
-    newTag: 3.10.6
+  - name: ghcr.io/gaucho-racing/mapache-legacy/dashboard
+    newTag: 3.10.7
   - name: bk1031/kerbecs
     newTag: 3.2.0

@@ -25,7 +25,7 @@ spec:
               app: query
       containers:
         - name: query
-          image: ghcr.io/gaucho-racing/mapache/query:latest
+          image: ghcr.io/gaucho-racing/mapache-legacy/query:latest
           ports:
             - containerPort: 7010
           resources:

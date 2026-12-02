@@ -38,7 +38,7 @@ spec:
               app: live
       containers:
         - name: live
-          image: ghcr.io/gaucho-racing/mapache/live:latest
+          image: ghcr.io/gaucho-racing/mapache-legacy/live:latest
           ports:
             - containerPort: 7015
           resources:
